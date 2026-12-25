@@ -15,14 +15,15 @@
       targets.wasm32-unknown-unknown.latest.rust-std
     ];
 
-  commonPackages = with pkgsWithFenix; [
-    taplo
-    gcc
-    lldb
-    pkg-config
-    libiconv
-    cargo-nextest
-  ];
+  commonPackages = with pkgsWithFenix;
+    [
+      taplo
+      gcc
+      pkg-config
+      libiconv
+      cargo-nextest
+    ]
+    ++ lib.optional (!stdenv.isDarwin) lldb;
 
   commonShellHook = ''
     echo initing rust env
