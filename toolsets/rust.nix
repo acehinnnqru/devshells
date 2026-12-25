@@ -18,12 +18,11 @@
   commonPackages = with pkgsWithFenix;
     [
       taplo
-      gcc
       pkg-config
       libiconv
       cargo-nextest
     ]
-    ++ lib.optional (!stdenv.isDarwin) lldb;
+    ++ lib.optionals (!stdenv.isDarwin) [gcc lldb];
 
   commonShellHook = ''
     echo initing rust env
