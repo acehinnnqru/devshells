@@ -22,7 +22,7 @@
       libiconv
       cargo-nextest
     ]
-    ++ lib.optionals (!stdenv.isDarwin) [gcc lldb];
+    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [gcc lldb];
 
   commonShellHook = ''
     echo initing rust env
