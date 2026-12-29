@@ -3,10 +3,12 @@
     libiconv
     gcc
     pnpm
-    typescript-language-server
     vscode-langservers-extracted
     oxlint
     oxfmt
+
+    typescript
+    tsx
   ];
 in {
   "22" = {
