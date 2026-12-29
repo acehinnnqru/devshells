@@ -8,7 +8,13 @@
     oxfmt
 
     typescript
-    tsx
+    (tsx.overrideAttrs (old: {
+      postInstall =
+        (old.postInstall or "")
+        + ''
+          cp package.json "$out/lib/tsx/"
+        '';
+    }))
   ];
 in {
   "22" = {
